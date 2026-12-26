@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="https://augustineiacopelli.github.io/appaday/icons/232.png">
+<meta name="apple-mobile-web-app-title" content="Thaw Note">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="https://augustineiacopelli.github.io/appaday/manifests/232.webmanifest">
+<script src="https://augustineiacopelli.github.io/appaday/save.js" defer></script>
+<title>Thaw Note | AppADay 232</title>
+<meta name="description" content="Freeze a message in a block of ice. It melts with the weather where the reader is.">
+<meta property="og:title" content="Someone froze a note for you">
+<meta property="og:description" content="It melts with the weather where you are.">
+<meta property="og:image" content="https://augustineiacopelli.github.io/appaday/icons/512/232.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1733;--panel:#1a2449;--line:#3d4a7d;--ink:#eef1ff;--dim:#aab4da;--link:#c2b8ff;--accent:#5B4BC4;--paper:#f7f3e8;--paperink:#1d2a55}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:16px/1.45 Nunito,system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+header,main,footer,#banner{width:100%;max-width:480px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+header{display:flex;align-items:center;gap:8px;padding-top:6px}
+h1{flex:1;font-size:18px;text-align:center}
+h2{font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+h3{font-size:16px;margin-top:8px}
+main{flex:1;display:flex;flex-direction:column;gap:12px;padding-top:8px;padding-bottom:16px}
+footer{text-align:center;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+a{color:var(--link)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none;white-space:nowrap}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;min-width:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;overflow-wrap:anywhere}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
+button.quiet{background:none;border-color:transparent;color:var(--link)}
+button.wide{width:100%}
+button[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 2px var(--link)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ffd479;outline-offset:2px}
+#homeBtn{background:none;border:0;font-weight:800}
+#gear{background:none;border:0;padding:8px}#gear svg{width:22px;height:22px;display:block}
+input[type=text],input[type=search],textarea{width:100%;min-width:0;min-height:44px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:#0b1129}
+textarea{min-height:110px;resize:vertical}
+label,legend,.label{display:block;font-weight:800;font-size:14px;margin-bottom:4px}
+fieldset{border:0;min-width:0}
+.dim{color:var(--dim);font-size:14px}
+.error{color:#ffb4ab;font-size:14px;font-weight:800}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>.grow{flex:1 1 140px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.three button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;line-height:1.2}
+.three svg{width:44px;height:36px}
+.three .t{font-size:13px;color:var(--dim)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.four button{padding:8px 2px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:15px}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.box{background:var(--panel);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.demo{display:flex;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.demo canvas{flex:none}
+h2[tabindex]:focus{outline:none}
+.stage{width:100%;display:flex;justify-content:center}
+canvas{display:block;max-width:100%}
+.stage canvas.shake{animation:shake .5s linear}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.pct{font-size:30px;font-weight:800;text-align:center;line-height:1.1}
+.center{text-align:center}
+.tag{align-self:center;border:1px solid var(--link);border-radius:99px;padding:1px 12px;font-size:13px;font-weight:800;color:var(--link)}
+.card{background:var(--paper);color:var(--paperink);border-radius:14px;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+.card p{font-weight:600;font-size:19px;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.card .msg{white-space:pre-wrap;text-align:center}
+.card .who{font-size:16px}
+.list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.list li{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.list li>button.item{flex:1 1 200px;min-width:0;text-align:left}
+.list .item span{display:block;unicode-bidi:plaintext}
+#banner{font-size:14px;text-align:center;background:var(--panel);border-radius:10px;padding-top:6px;padding-bottom:6px}
+#modal{position:fixed;inset:0;background:rgba(5,8,22,.75);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+#sheet{background:var(--panel);width:100%;max-width:480px;max-height:92dvh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+#toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:var(--paper);color:var(--paperink);font-weight:800;padding:8px 16px;border-radius:99px;z-index:30;max-width:90vw;text-align:center}
+#toast:empty{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:600px){#modal{align-items:center}#sheet{border-radius:18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="https://augustineiacopelli.github.io/appaday/">&larr; AppADay</a>
+  <h1><button type="button" id="homeBtn">Thaw Note</button></h1>
+  <button type="button" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+</header>
+<div id="banner" hidden></div>
+<main id="view"></main>
+<footer><a class="back" href="https://augustineiacopelli.github.io/appaday/">AppADay portfolio</a></footer>
+<div id="modal" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div></div>
+<div id="toast" role="status"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<script id="tn-core">
+/* Thaw Note core: melt engine and link encoding. Pure, no DOM, no clock.
+   Times are epoch seconds. Temperatures are Fahrenheit. Copy to scripts/core.js. */
+var HOUR = 3600, DAY = 86400;
+var SIZES = { c: { name: 'Ice Cube', pts: 60 }, b: { name: 'Block', pts: 240 }, g: { name: 'Glacier', pts: 720 } };
+var LIMITS = [1, 3, 7, 14];
+var INDOOR_F = 68, CAP = 40, MAX_HASH = 4000;
+
+function meltRate(f, sun) { return Math.min(CAP, Math.max(0, f - 32)) + Math.max(0, sun || 0) / 100; }
+
+/* Open-Meteo hourly JSON (timeformat=unixtime) to [{t,f,sun}], one per hour, no holes.
+   Missing hours between two known ones are filled in a straight line with no sun.
+   Missing hours at either end are dropped. Returns null if nothing is usable. */
+function cleanHours(j) {
+  var h = j && j.hourly, out = [], i, k;
+  if (!h || !Array.isArray(h.time) || !Array.isArray(h.temperature_2m)) return null;
+  var sunArr = Array.isArray(h.shortwave_radiation) ? h.shortwave_radiation : [];
+  for (i = 0; i < h.time.length && i < 3000; i++) {
+    var t = h.time[i], f = h.temperature_2m[i], s = sunArr[i];
+    if (typeof t !== 'number' || !isFinite(t) || typeof f !== 'number' || !isFinite(f) || f < -150 || f > 150) continue;
+    if (out.length && t <= out[out.length - 1].t) continue;
+    if (out.length) {
+      var a = out[out.length - 1], n = Math.round((t - a.t) / HOUR);
+      for (k = 1; k < n; k++) out.push({ t: a.t + k * HOUR, f: a.f + (f - a.f) * k / n, sun: 0 });
+    }
+    out.push({ t: t, f: f, sun: typeof s === 'number' && isFinite(s) ? Math.min(1400, Math.max(0, s)) : 0 });
+  }
+  return out.length > 1 ? out : null;
+}
+
+/* Weather at one moment, or null outside the data. rate is steady within an hour, so checking
+   often and checking once give the same melt. Sun is the mean of the PRECEDING hour,
+   so the sun for 1:00 to 2:00 sits on the 2:00 row. */
+function weatherAt(hours, t) {
+  if (!hours || !hours.length) return null;
+  var i = Math.floor((t - hours[0].t) / HOUR);
+  if (i < 0 || i >= hours.length - 1) return null;
+  var a = hours[i], b = hours[i + 1], x = (t - a.t) / HOUR;
+  return { f: a.f + (b.f - a.f) * x, sun: b.sun, rate: meltRate((a.f + b.f) / 2, b.sun) };
+}
+
+/* Melt from state.at up to `to`, or to where the data ends, or to the moment it is gone.
+   state: {start, at, pts, mode:'out'|'in'|'wait'}. Returns a new state; adds goneAt when finished. */
+function melt(state, size, hours, to) {
+  var need = SIZES[size].pts, at = state.at, pts = state.pts, out = {}, k;
+  for (k in state) out[k] = state[k];
+  if (state.mode === 'out' && hours && hours.length && at < hours[0].t) at = Math.min(to, hours[0].t);
+  while (state.mode !== 'wait' && pts < need && at < to) {
+    var end, rate;
+    if (state.mode === 'in') { end = to; rate = INDOOR_F - 32; }
+    else {
+      var edge = hours && hours.length ? hours[0].t + (Math.floor((at - hours[0].t) / HOUR) + 1) * HOUR : 0;
+      end = Math.min(to, edge);
+      var w = weatherAt(hours, (at + end) / 2);
+      if (!w) break;
+      rate = w.rate;
+    }
+    var gain = rate * (end - at) / HOUR;
+    if (pts + gain >= need - 1e-6) { at += (need - pts) / rate * HOUR; pts = need; out.goneAt = at; break; }
+    pts += gain; at = end;
+  }
+  out.at = at; out.pts = pts;
+  return out;
+}
+
+/* A phone clock that moved backward never loses melt and never strands a note. */
+function fixClock(state, now) {
+  var out = {}, k;
+  for (k in state) out[k] = state[k];
+  if (out.start > now) out.start = now;
+  if (out.at > now + 2 * HOUR) out.at = now;
+  return out;
+}
+
+/* The one call the page makes. note: {s, d, i}. Returns
+   {state, pct, open:null|'melted'|'limit', openBy, eta:null|seconds, stale, canBringIn, wx} */
+function progress(state, note, hours, now) {
+  var st = melt(fixClock(state, now), note.s, hours, now), need = SIZES[note.s].pts;
+  var openBy = st.start + note.d * DAY;
+  var open = st.pts >= need ? 'melted' : now >= openBy ? 'limit' : null;
+  var eta = null;
+  if (!open) { var f = melt(st, note.s, hours, openBy); if (f.goneAt) eta = f.goneAt; }
+  return {
+    state: st, pct: Math.min(100, Math.floor(st.pts / need * 100)), open: open, openBy: openBy, eta: eta,
+    stale: !open && st.mode === 'out' && st.at < now - 60,
+    canBringIn: !open && st.mode === 'out' && !!note.i && now - st.start >= DAY && (eta === null || eta > now + 2 * DAY),
+    wx: st.mode === 'in' ? { f: INDOOR_F, sun: 0, rate: INDOOR_F - 32 } : weatherAt(hours, now)
+  };
+}
+
+/* Sender's estimate: seconds from now for a size, or null if not inside the data. */
+function estimate(size, hours, now) {
+  var r = melt({ start: now, at: now, pts: 0, mode: 'out' }, size, hours, now + 16 * DAY);
+  return r.goneAt ? r.goneAt - now : null;
+}
+
+/* ---- link ---- */
+function clampText(s, n) {
+  if (typeof s !== 'string') return null;
+  s = s.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '');
+  var a = Array.from(s);
+  return a.length > n ? a.slice(0, n).join('') : s;
+}
+function cleanNote(o) {
+  if (!o || typeof o !== 'object' || Array.isArray(o) || o.v !== 1) return null;
+  var ok = ['v', 'k', 'm', 't', 'f', 's', 'd', 'i'], ks = Object.keys(o);
+  for (var i = 0; i < ks.length; i++) if (ok.indexOf(ks[i]) < 0) return null;
+  var m = clampText(o.m, 280), t = clampText(o.t, 40), f = clampText(o.f, 40);
+  if (m === null || t === null || f === null || !m.trim()) return null;
+  if (typeof o.k !== 'string' || !/^[a-z0-9]{10}$/.test(o.k)) return null;
+  if (typeof o.s !== 'string' || !Object.prototype.hasOwnProperty.call(SIZES, o.s)) return null;
+  if (LIMITS.indexOf(o.d) < 0 || (o.i !== 0 && o.i !== 1)) return null;
+  m = m.trim().split('\n').slice(0, 8).join('\n');
+  return { v: 1, k: o.k, m: m, t: t.replace(/\n/g, ' ').trim(), f: f.replace(/\n/g, ' ').trim(), s: o.s, d: o.d, i: o.i };
+}
+function encodeNote(n) {
+  var b = new TextEncoder().encode(JSON.stringify(n)), s = '';
+  for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function decodeNote(str) {
+  try {
+    if (typeof str !== 'string' || !str || str.length > MAX_HASH || !/^[A-Za-z0-9_-]+$/.test(str)) return null;
+    var b = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (b.length % 4) b += '=';
+    var bin = atob(b), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return cleanNote(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(u)));
+  } catch (e) { return null; }
+}
+/* '#n=<payload>' as sent; '#n=<payload>&s=<start minutes, base 36>' once opened. */
+function parseHash(h, now) {
+  var m = /^#n=([^&]*)(?:&s=([0-9a-z]{1,8}))?$/.exec(h || '');
+  if (!m) return /^#n=/.test(h || '') ? { bad: true } : null;
+  var note = decodeNote(m[1]);
+  if (!note) return { bad: true };
+  var start = m[2] ? parseInt(m[2], 36) * 60 : null;
+  return { note: note, payload: m[1], start: start === null ? null : Math.min(start, now) };
+}
+function startTag(start) { return Math.floor(start / 60).toString(36); }
+
+if (typeof module !== 'undefined') module.exports = { HOUR: HOUR, DAY: DAY, SIZES: SIZES, meltRate: meltRate, cleanHours: cleanHours, weatherAt: weatherAt, melt: melt, fixClock: fixClock, progress: progress, estimate: estimate, cleanNote: cleanNote, encodeNote: encodeNote, decodeNote: decodeNote, parseHash: parseHash, startTag: startTag };
+</script>
+<script id="tn-ice">
+/* Thaw Note ice drawing. Canvas 2D only: no ctx.filter (Safari), no roundRect, no ellipse.
+   scene = makeScene(W, H, text, id, size) once per note or resize; drawIce(ctx, scene, p, time) per frame.
+   p is 0 to 1. The card lies still; the ice covers it, reaches the card's edge at 45 percent,
+   then draws in to the middle. A word is sharp only when no ice touches it, so the middle words come last. */
+function rng(id) { var h = 2166136261, i; for (i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619) >>> 0;
+  return function () { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; }; }
+function canvasOf(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+function boxPath(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+
+function makeScene(W, H, text, id, size) {
+  var R = rng(id), i, S = { W: W, H: H, cx: W / 2, cy: H * 0.45 };
+  S.cw = Math.min(W - 72, 420); S.ch = H * 0.62;                       // the paper card
+  S.exp = { c: 5, b: 7, g: 5 }[size] || 7;                             // squareness of the block
+  S.wob = []; for (i = 0; i < 5; i++) S.wob.push({ n: i + 2, a: (0.05 - i * 0.007) * (0.6 + R() * 0.8), ph: R() * 6.28 });
+  S.cracks = []; for (i = 0; i < 6; i++) { var a = R() * 6.28, d = 1, pts = [[Math.cos(a), Math.sin(a)]];
+    while (d > 0.25 && pts.length < 7) { d -= 0.1 + R() * 0.12; a += (R() - 0.5) * 0.5; pts.push([Math.cos(a) * d, Math.sin(a) * d]); } S.cracks.push({ at: 0.12 + i * 0.12, pts: pts }); }
+  S.bub = []; for (i = 0; i < 46; i++) { var b = R() * 6.28, q = Math.sqrt(R()) * 0.88; S.bub.push([Math.cos(b) * q, Math.sin(b) * q, 0.8 + R() * 2.6]); }
+  // text: largest size from 30 down to 13 that fits the card
+  var m = canvasOf(8, 8).getContext('2d'), fs, lines;
+  for (fs = 30; fs >= 13; fs--) { m.font = '600 ' + fs + 'px "Nunito", system-ui, sans-serif'; lines = wrap(m, text, S.cw - 40); if (lines.length * fs * 1.4 <= S.ch - 36) break; }
+  S.font = m.font; S.fs = Math.max(13, fs); S.words = [];
+  var y = S.cy - lines.length * S.fs * 1.4 / 2 + S.fs * 0.7;
+  lines.forEach(function (ln) { var x = S.cx - m.measureText(ln.join(' ')).width / 2; ln.forEach(function (w) { var ww = m.measureText(w).width; if (w) S.words.push({ s: w, x: x, y: y, w: ww }); x += ww + m.measureText(' ').width; }); y += S.fs * 1.4; });
+  return S;
+}
+function wrap(m, text, max) {
+  var out = [];
+  text.split('\n').forEach(function (para) { var ln = [];
+    para.split(/\s+/).forEach(function (w) {
+      while (m.measureText(w).width > max) { var a = Array.from(w), n = a.length; while (n > 1 && m.measureText(a.slice(0, n).join('')).width > max) n--; if (ln.length) { out.push(ln); ln = []; } out.push([a.slice(0, n).join('')]); w = a.slice(n).join(''); if (n >= a.length) break; }
+      if (ln.length && m.measureText(ln.concat(w).join(' ')).width > max) { out.push(ln); ln = []; }
+      ln.push(w); });
+    out.push(ln); });
+  return out;
+}
+function iceScale(p) { return p < 0.45 ? 1.17 - 0.17 * p / 0.45 : Math.max(0, (1 - p) / 0.55); }
+/* distance from the middle to the ice edge in direction (dx, dy), in half-card units */
+function edge(S, dx, dy, p) {
+  var a = Math.atan2(dy, dx), c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)), n = S.exp - (S.exp - 2.2) * p;
+  var r = Math.pow(Math.pow(c, n) + Math.pow(s, n), -1 / n), w = 1, i;
+  for (i = 0; i < S.wob.length; i++) w += S.wob[i].a * (0.25 + p * 1.5) * Math.sin(S.wob[i].n * a + S.wob[i].ph);
+  return r * w * iceScale(p);
+}
+function icePath(c, S, p, grow) { var i, N = 140, hw = S.cw / 2, hh = S.ch / 2; c.beginPath();
+  for (i = 0; i < N; i++) { var a = i / N * 6.28318, r = edge(S, Math.cos(a), Math.sin(a), p) * grow; c.lineTo(S.cx + Math.cos(a) * r * hw, S.cy + Math.sin(a) * r * hh); } c.closePath(); }
+function wordClear(S, w, p) { if (p >= 1) return true; var i, j, hw = S.cw / 2, hh = S.ch / 2;
+  for (i = 0; i <= 6; i++) for (j = -1; j <= 1; j++) { var dx = (w.x + w.w * i / 6 - S.cx) / hw, dy = (w.y + j * S.fs * 0.5 - S.cy) / hh; if (Math.sqrt(dx * dx + dy * dy) < edge(S, dx, dy, p)) return false; }
+  return true; }
+
+function drawIce(c, S, p, time, iceOnly) {
+  var W = S.W, H = S.H, hw = S.cw / 2, hh = S.ch / 2, i, g, py = S.cy + hh + H * 0.07;
+  c.clearRect(0, 0, W, H);
+  if (!iceOnly) {
+  // puddle: a flat wavy blob under everything
+  var pw = (0.25 + 0.75 * Math.sqrt(p)) * Math.min(W * 0.47, hw * 1.3), ph = 6 + 22 * Math.sqrt(p);
+  if (p > 0.005) { c.beginPath(); for (i = 0; i < 60; i++) { var a = i / 60 * 6.28318, w = 1 + 0.06 * Math.sin(3 * a + S.wob[0].ph) + 0.04 * Math.sin(5 * a + S.wob[1].ph); c.lineTo(S.cx + Math.cos(a) * pw * w, py + Math.sin(a) * ph * w); } c.closePath();
+    g = c.createLinearGradient(0, py - ph, 0, py + ph); g.addColorStop(0, 'rgba(120,180,235,.55)'); g.addColorStop(1, 'rgba(70,120,200,.30)'); c.fillStyle = g; c.fill(); c.strokeStyle = 'rgba(210,235,255,.35)'; c.lineWidth = 1; c.stroke(); }
+  // card
+  boxPath(c, S.cx - hw, S.cy - hh, S.cw, S.ch, 14); c.fillStyle = '#f7f3e8'; c.fill();
+  c.textBaseline = 'middle'; c.font = S.font;
+  // hidden words go to a tiny canvas and come back up as a blur, so the letters are never drawn sharp under ice
+  var K = Math.max(7, S.fs * 0.5);
+  if (!S.tiny) S.tiny = canvasOf(W / K, H / K);
+  var t = S.tiny.getContext('2d'); t.setTransform(1, 0, 0, 1, 0, 0); t.clearRect(0, 0, S.tiny.width, S.tiny.height); t.setTransform(1 / K, 0, 0, 1 / K, 0, 0); t.textBaseline = 'middle'; t.font = S.font; t.fillStyle = '#1d2a55';
+  c.fillStyle = '#1d2a55';
+  S.words.forEach(function (w) { (wordClear(S, w, p) ? c : t).fillText(w.s, w.x, w.y); });
+  c.imageSmoothingEnabled = true; c.globalAlpha = 0.45;
+  [[-0.3, -0.3], [0.3, -0.1], [0, 0.3]].forEach(function (o) { c.drawImage(S.tiny, o[0] * K, o[1] * K, S.tiny.width * K, S.tiny.height * K); }); c.globalAlpha = 1;
+  }
+  if (p >= 1) return;
+  // ice body
+  c.save(); icePath(c, S, p, 1);
+  g = c.createLinearGradient(S.cx - hw, S.cy - hh, S.cx + hw * 0.6, S.cy + hh); g.addColorStop(0, 'rgba(236,249,255,.80)'); g.addColorStop(0.45, 'rgba(160,208,242,.62)'); g.addColorStop(1, 'rgba(92,150,214,.74)'); c.fillStyle = g; c.fill(); c.clip();
+  c.fillStyle = 'rgba(255,255,255,.55)'; var k = iceScale(p);
+  S.bub.forEach(function (b) { c.beginPath(); c.arc(S.cx + b[0] * hw * k, S.cy + b[1] * hh * k, b[2], 0, 6.3); c.fill(); });
+  c.fillStyle = 'rgba(255,255,255,.20)'; c.beginPath(); c.moveTo(S.cx - hw * k * 1.2, S.cy + hh * k * 0.3); c.lineTo(S.cx - hw * k * 0.1, S.cy - hh * k * 1.2); c.lineTo(S.cx + hw * k * 0.35, S.cy - hh * k * 1.2); c.lineTo(S.cx - hw * k * 1.2, S.cy + hh * k * 0.95); c.closePath(); c.fill();
+  c.lineJoin = 'round';
+  S.cracks.forEach(function (q) { if (p < q.at) return; c.beginPath(); q.pts.forEach(function (z) { c.lineTo(S.cx + z[0] * hw * k * 1.3, S.cy + z[1] * hh * k * 1.3); }); c.strokeStyle = 'rgba(40,90,160,.35)'; c.lineWidth = 2.5; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.2; c.stroke(); });
+  icePath(c, S, p, 1); c.strokeStyle = 'rgba(255,255,255,.38)'; c.lineWidth = 16; c.stroke(); c.restore();
+  icePath(c, S, p, 1); c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 1.6; c.stroke();
+  // drips: pass time = null for a still picture (reduced motion, or nothing melting)
+  if (!iceOnly && time !== null && p > 0.005) for (i = 0; i < 3; i++) { var u = (time / 1900 + i / 3) % 1, ang = 1.0 + i * 0.55, rr = edge(S, Math.cos(ang), Math.sin(ang), p), x = S.cx + Math.cos(ang) * rr * hw, y0 = S.cy + Math.sin(ang) * rr * hh, y1 = py; var yy = y0 + (y1 - y0) * u * u; c.beginPath(); c.moveTo(x, yy - 8); c.quadraticCurveTo(x + 6, yy + 1, x, yy + 4); c.quadraticCurveTo(x - 6, yy + 1, x, yy - 8); c.fillStyle = 'rgba(120,185,240,.95)'; c.fill(); }
+}
+if (typeof module !== 'undefined') module.exports = { makeScene: makeScene, drawIce: drawIce, wordClear: wordClear, iceScale: iceScale };
+</script>
+<script id="tn-app">
+/* Thaw Note page: storage, weather, places, screens and drawing. Melt rules are in core. */
+(function () {
+'use strict';
+var KEY = 'appaday.232.v1', FORM = 'appaday.232.form';
+var SAMPLE = 'The kettle is on whenever you get home. I saved you the good mug and the chair by the window. Drive slow. We love you.';
+var view = document.getElementById('view'), modal = document.getElementById('modal'), sheet = document.getElementById('sheet');
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+var notSaving = false, cur = null, timers = [], fetching = null, failAt = 0;
+
+/* ---- small helpers ---- */
+function nowS() { return Math.floor(Date.now() / 1000); }
+function reduced() { return !!(still && still.matches); }
+function h(tag, attrs) {
+  var el = document.createElement(tag), k, i;
+  for (k in attrs || {}) {
+    var v = attrs[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'text') el.textContent = v;
+    else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (i = 2; i < arguments.length; i++) add(el, arguments[i]);
+  return el;
+}
+function add(el, c) {
+  if (c === null || c === undefined || c === false) return;
+  if (Array.isArray(c)) { c.forEach(function (x) { add(el, x); }); return; }
+  el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+}
+function empty(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+function btn(text, fn, cls, extra) { var a = { type: 'button', 'class': cls, text: text, onclick: fn }, k; for (k in extra || {}) a[k] = extra[k]; return h('button', a); }
+var toastT = 0;
+function toast(s) { var t = document.getElementById('toast'); t.textContent = s; clearTimeout(toastT); toastT = setTimeout(function () { t.textContent = ''; }, 3000); }
+function say(s) { document.getElementById('live').textContent = s; }
+function clip(s, n) { var a = Array.from(s); return a.length > n ? a.slice(0, n).join('') : s; }
+
+/* ---- storage ---- */
+function fresh() { return { v: 1, unit: navigator.language === 'en-US' ? 'F' : 'C', place: null, wx: null, got: {}, sent: [] }; }
+function num(x) { return typeof x === 'number' && isFinite(x); }
+function obj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+function round1(x) { return Math.round(x * 10) / 10; }
+function cleanPlace(p) {
+  if (!obj(p) || typeof p.name !== 'string' || !num(p.lat) || !num(p.lon) || Math.abs(p.lat) > 90 || Math.abs(p.lon) > 180) return null;
+  return { name: clip(p.name, 80), lat: round1(p.lat), lon: round1(p.lon) };
+}
+function cleanRecord(k, r) {
+  if (!obj(r) || !obj(r.state)) return null;
+  var note = cleanNote(r.note), s = r.state;
+  if (!note || note.k !== k || !num(s.start) || !num(s.at) || !num(s.pts) || s.pts < 0 || ['out', 'in', 'wait'].indexOf(s.mode) < 0) return null;
+  var st = { start: s.start, at: s.at, pts: s.pts, mode: s.mode };
+  if (num(s.goneAt)) st.goneAt = s.goneAt;
+  return { note: note, state: st, openedAt: num(r.openedAt) ? r.openedAt : null, how: r.how === 'melted' || r.how === 'limit' ? r.how : null, shelf: !!r.shelf, held: !!r.held, seen: num(r.seen) ? Math.min(100, Math.max(0, r.seen)) : 0 };
+}
+function load() {
+  var d = fresh(), raw = null;
+  try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) { raw = null; }
+  if (!obj(raw) || raw.v !== 1) return d;
+  if (raw.unit === 'F' || raw.unit === 'C') d.unit = raw.unit;
+  d.place = cleanPlace(raw.place);
+  var w = raw.wx;
+  if (obj(w) && num(w.lat) && num(w.lon) && num(w.at) && num(w.from) && Array.isArray(w.hours) && w.hours.length > 1 &&
+      w.hours.every(function (x) { return obj(x) && num(x.t) && num(x.f) && num(x.sun); })) d.wx = { lat: w.lat, lon: w.lon, at: w.at, from: w.from, hours: w.hours };
+  if (obj(raw.got)) Object.keys(raw.got).forEach(function (k) { if (/^[a-z0-9]{10}$/.test(k)) { var r = cleanRecord(k, raw.got[k]); if (r) d.got[k] = r; } });
+  if (Array.isArray(raw.sent)) raw.sent.slice(0, 20).forEach(function (x) { var n = obj(x) && cleanNote(x.note); if (n && num(x.at)) d.sent.push({ note: n, at: x.at }); });
+  return d;
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(data)); notSaving = false; }
+  catch (e) { notSaving = true; }
+  banner();
+}
+function banner() {
+  var b = document.getElementById('banner');
+  b.hidden = !notSaving;
+  b.textContent = notSaving ? "This browser is not saving. Keep this page's address to come back." : '';
+}
+var data = load();
+
+/* ---- words ---- */
+function deg(f) { return (data.unit === 'C' ? Math.round((f - 32) * 5 / 9) : Math.round(f)) + ' degrees'; }
+function dayName(s) { return new Date(s * 1000).toLocaleDateString('en-US', { weekday: 'long' }); }
+function clockTime(s) { return new Date(s * 1000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+function hourTime(s) { return new Date(Math.round(s / HOUR) * HOUR * 1000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(':00', ''); }
+function shortDate(s) { return new Date(s * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+function longDate(s) { return new Date(s * 1000).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + clockTime(s); }
+function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+function durationWords(s) {
+  if (s === null || s > 14 * DAY) return 'over 2 weeks';
+  if (s < HOUR) return 'under an hour';
+  if (s < 23.5 * HOUR) return 'about ' + plural(Math.round(s / HOUR), 'hour');
+  var d = Math.max(1, Math.round(s / DAY * 2) / 2), w = Math.floor(d);
+  if (d === w) return 'about ' + plural(w, 'day');
+  return 'about ' + w + ' and a half days';
+}
+function spanWords(s) {
+  var d = Math.floor(s / DAY), hr = Math.floor(s % DAY / HOUR), m = Math.floor(s % HOUR / 60), a = [];
+  if (d) a.push(plural(d, 'day'));
+  if (hr) a.push(plural(hr, 'hour'));
+  if (!d && (m || !hr)) a.push(plural(Math.max(1, m), 'minute'));
+  return a.join(', ');
+}
+function etaWords(eta, now) {
+  var dayOf = function (s) { var d = new Date(s * 1000); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+  var diff = Math.round((dayOf(eta) - dayOf(now)) / 864e5);
+  if (eta - now < DAY) return 'Should open around ' + hourTime(eta) + (diff > 0 ? ' tomorrow' : '') + '.';
+  var hr = new Date(eta * 1000).getHours(), part = hr < 12 ? 'morning' : hr < 17 ? 'afternoon' : 'evening';
+  var day = diff === 1 ? 'tomorrow' : diff < 7 ? dayName(eta) : dayName(eta) + ', ' + shortDate(eta);
+  return 'Should open around ' + day + ' ' + part + '.';
+}
+/* res is what progress() returned; hours is the weather it used. */
+function statusLine(res, hours) {
+  if (res.state.mode === 'wait') return 'The ice is waiting. Choose a place and it will start to melt.';
+  if (res.stale) {
+    if (!hours || !hours.length) return 'No weather right now, so the ice is paused. It will catch up.';
+    var last = hours[hours.length - 1].t;
+    if (last > nowS()) return 'No weather right now, so the ice is paused. It will catch up.';
+    return 'No weather since ' + (nowS() - last > DAY ? dayName(last) + ' ' : '') + hourTime(last) + ', so the ice is paused. It will catch up.';
+  }
+  var w = res.wx;
+  if (res.state.mode === 'in') return 'On the shelf at ' + deg(INDOOR_F) + '. Dripping steadily.';
+  if (!w) return 'No weather right now, so the ice is paused. It will catch up.';
+  var out = deg(w.f) + ' outside';
+  if (w.rate === 0) return out + '. Nothing is melting right now.';
+  if (w.f < 32.5 && w.sun > 0) return out + ', but the sun is working on it.';
+  if (w.rate < 10) return out + '. A slow drip.';
+  if (w.rate < 25) return out + '. Melting nicely.';
+  return out + '. It will not last long.';
+}
+
+/* ---- places and weather ---- */
+var STATES = 'al alabama,ak alaska,az arizona,ar arkansas,ca california,co colorado,ct connecticut,de delaware,dc district of columbia,fl florida,ga georgia,hi hawaii,id idaho,il illinois,in indiana,ia iowa,ks kansas,ky kentucky,la louisiana,me maine,md maryland,ma massachusetts,mi michigan,mn minnesota,ms mississippi,mo missouri,mt montana,ne nebraska,nv nevada,nh new hampshire,nj new jersey,nm new mexico,ny new york,nc north carolina,nd north dakota,oh ohio,ok oklahoma,or oregon,pa pennsylvania,ri rhode island,sc south carolina,sd south dakota,tn tennessee,tx texas,ut utah,vt vermont,va virginia,wa washington,wv west virginia,wi wisconsin,wy wyoming';
+function getJSON(url) {
+  var ctl = window.AbortController ? new AbortController() : null;
+  var t = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+  return fetch(url, ctl ? { signal: ctl.signal, referrerPolicy: 'no-referrer' } : {}).then(function (r) {
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }).then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
+}
+function forecastUrl(lat, lon, pastDays) {
+  return 'https://api.open-meteo.com/v1/forecast?latitude=' + round1(lat) + '&longitude=' + round1(lon) +
+    '&hourly=temperature_2m,shortwave_radiation&temperature_unit=fahrenheit&timeformat=unixtime&past_days=' + pastDays + '&forecast_days=16';
+}
+function fetchHours(lat, lon, pastDays) {
+  return getJSON(forecastUrl(lat, lon, pastDays)).then(function (j) {
+    var hours = j && !j.error && cleanHours(j);
+    if (!hours) throw new Error('bad weather');
+    return hours;
+  });
+}
+function stateName(abbr) { var f = STATES.split(',').filter(function (x) { return x.slice(0, 3) === abbr + ' '; })[0]; return f ? f.slice(3) : ''; }
+function matchScore(r, rest) {
+  if (!rest) return 0;
+  var full = stateName(rest);
+  var vals = [r.admin1, r.country, r.code].map(function (x) { return String(x || '').toLowerCase(); });
+  if (full && vals[0] === full) return 2;
+  return vals.some(function (v) { return v && (v === rest || (rest.length > 2 && v.indexOf(rest) === 0)); }) ? 1 : 0;
+}
+function findPlaces(text) {
+  var parts = text.split(','), q = parts[0].trim(), rest = parts.slice(1).join(',').trim().toLowerCase();
+  var zip = /^\d{5}$/.test(q);
+  var url = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=8&language=en&format=json' + (zip ? '&countryCode=US' : '');
+  function fromZip() {
+    return getJSON('https://api.zippopotam.us/us/' + q).then(function (j) {
+      var p = j && j.places && j.places[0];
+      if (!p) return [];
+      return [{ name: String(p['place name'] || q), admin1: String(p.state || ''), country: 'United States', lat: Number(p.latitude), lon: Number(p.longitude) }];
+    }, function (e) { if (e.message === 'http 404') return []; throw e; });
+  }
+  return getJSON(url).then(function (j) {
+    if (!j || j.error) throw new Error('bad search');
+    var list = (Array.isArray(j.results) ? j.results : []).map(function (r) {
+      return { name: r.name, admin1: r.admin1, country: r.country, code: r.country_code, lat: r.latitude, lon: r.longitude };
+    });
+    return !list.length && zip ? fromZip() : list;
+  }, function (e) { if (zip) return fromZip(); throw e; }).then(function (list) {
+    var seen = {};
+    return list.filter(function (r) { return typeof r.name === 'string' && num(r.lat) && num(r.lon); })
+      .map(function (r, i) { return { r: r, i: i, s: matchScore(r, rest) }; })
+      .sort(function (a, b) { return b.s - a.s || a.i - b.i; })
+      .map(function (x) {
+        var r = x.r, label = [r.name, r.admin1, r.country].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(', ');
+        return { label: label, place: cleanPlace({ name: r.name, lat: r.lat, lon: r.lon }) };
+      })
+      .filter(function (x, i) { if (!x.place || seen[x.label]) return false; seen[x.label] = 1; return true; });
+  });
+}
+/* A form that finds a place; choose(place) is called once one is settled. */
+function placeSearch(id, labelText, goText, choose) {
+  var input = h('input', { type: 'text', id: id, autocomplete: 'off', maxlength: '80', 'aria-describedby': id + 'm' });
+  var msg = h('p', { id: id + 'm', 'class': 'error', role: 'alert' });
+  var out = h('div', { 'class': 'box', hidden: true });
+  var go = h('button', { type: 'submit', 'class': 'primary', text: goText });
+  var form = h('form', { novalidate: true, onsubmit: function (e) {
+    e.preventDefault();
+    var t = input.value.trim();
+    msg.textContent = ''; empty(out); out.hidden = true;
+    if (t.split(',')[0].trim().length < 2) { msg.textContent = 'Type a city name or a ZIP code.'; return; }
+    go.disabled = true;
+    findPlaces(t).then(function (list) {
+      go.disabled = false;
+      if (!list.length) { msg.textContent = 'No place by that name. Try the city alone, or a ZIP code.'; return; }
+      if (list.length === 1) { choose(list[0].place); return; }
+      add(out, h('p', { 'class': 'dim', text: 'Which one?' }));
+      list.forEach(function (x) { add(out, btn(x.label, function () { out.hidden = true; choose(x.place); }, 'wide')); });
+      out.hidden = false; out.querySelector('button').focus();
+    }, function () { go.disabled = false; msg.textContent = 'The place search did not answer. Check your connection and try again.'; });
+  } }, h('label', { 'for': id, text: labelText }), h('div', { 'class': 'row' }, h('div', { 'class': 'grow' }, input), go), msg);
+  return h('div', {}, form, out);
+}
+var BLOCKED_MSG = 'Location is blocked for this site, so the browser will not ask again. To allow it, tap the icon left of the address, open Permissions or Site settings, and set Location to Allow. On an iPhone, also turn on Settings, Privacy, Location Services for your browser. Or type your city or ZIP.';
+var OS_MSG = 'Your device did not let the browser share a location. Check that Location Services is on for your browser in your phone or computer settings, or type your city or ZIP.';
+function phoneLocation(msg, choose) {
+  msg.textContent = '';
+  if (!navigator.geolocation) { msg.textContent = 'This browser cannot share a location. Type your city or ZIP instead.'; return; }
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    choose(cleanPlace({ name: 'Near you', lat: pos.coords.latitude, lon: pos.coords.longitude }));
+  }, function (err) {
+    if (err && err.code === 1) {
+      var set = function (s) { msg.textContent = s; };
+      if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'geolocation' }).then(function (st) { set(st && st.state === 'denied' ? BLOCKED_MSG : OS_MSG); }, function () { set(BLOCKED_MSG); });
+      else set(BLOCKED_MSG);
+    } else msg.textContent = 'Could not find your location. Try again, or type your city or ZIP.';
+  }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 600000 });
+}
+
+/* ---- the melting notes ---- */
+function samePlace(w, p) { return !!w && !!p && w.lat === p.lat && w.lon === p.lon; }
+function hoursFor(r) {
+  var w = data.wx;
+  if (!samePlace(w, data.place)) return null;
+  /* never jump over time the saved copy does not reach back to */
+  if (r.state.at < w.from && nowS() - r.state.at < 91 * DAY) return null;
+  return w.hours;
+}
+function step(r) {
+  var now = nowS(), hours = hoursFor(r), res = progress(r.state, r.note, hours, now);
+  r.state = res.state;
+  if (res.open === 'melted' && res.state.goneAt > res.openBy) res.open = 'limit';
+  res.hours = hours;
+  return res;
+}
+function unfinished() { return Object.keys(data.got).map(function (k) { return data.got[k]; }).filter(function (r) { return r.openedAt === null; }); }
+function stepAll() { unfinished().forEach(step); save(); }
+function needWeather() {
+  if (!data.place) return null;
+  var out = unfinished().filter(function (r) { return r.state.mode === 'out' && r.state.pts < SIZES[r.note.s].pts; });
+  if (!out.length) return null;
+  var now = nowS(), oldest = Math.min.apply(null, out.map(function (r) { return r.state.at; }));
+  var w = data.wx;
+  if (samePlace(w, data.place) && now - w.at <= HOUR && (oldest >= w.from || now - oldest >= 91 * DAY)) return null;
+  return Math.min(92, Math.max(1, Math.ceil((now - oldest) / DAY) + 1));
+}
+function weather(force) {
+  var days = needWeather();
+  if (days === null || fetching || document.hidden || (!force && failAt && nowS() - failAt < 300)) return;
+  var p = data.place, now = nowS();
+  fetching = fetchHours(p.lat, p.lon, days).then(function (hours) {
+    fetching = null; failAt = 0;
+    if (!samePlace(p, data.place)) { weather(true); return; }
+    data.wx = { lat: p.lat, lon: p.lon, at: now, from: now - days * DAY, hours: hours };
+    stepAll(); update();
+  }, function () {
+    fetching = null; failAt = nowS();
+    if (!samePlace(p, data.place)) { failAt = 0; weather(true); return; }
+    update();
+  });
+  update();
+}
+/* Moving keeps the melt already earned: settle with the old weather, then start fresh from now. */
+function settle() {
+  var now = nowS();
+  unfinished().forEach(function (r) { if (r.state.mode === 'wait') return; step(r); if (r.state.mode === 'out') r.state.at = Math.max(r.state.at, now); });
+}
+function setPlace(place, chosen) {
+  if (data.place && (data.place.lat !== place.lat || data.place.lon !== place.lon)) { settle(); data.wx = null; failAt = 0; }
+  data.place = place;
+  unfinished().forEach(function (r) {
+    if (r.held) { r.held = false; r.state.at = nowS(); r.state.mode = 'out'; }
+    else if (r === chosen && r.state.mode === 'wait') r.state.mode = 'out';
+  });
+  save(); weather(true);
+}
+function forgetPlace() {
+  settle();
+  unfinished().forEach(function (r) { if (r.state.mode === 'out') { r.state.mode = 'wait'; r.held = true; } });
+  data.place = null; data.wx = null; failAt = 0; save();
+}
+function indoors(r, firstOpen) {
+  if (!firstOpen) { step(r); r.state.at = Math.max(r.state.at, nowS()); }
+  r.state.mode = 'in'; r.shelf = true; save();
+}
+
+/* ---- drawing ---- */
+function fontsReady(fn) { if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn); }
+/* A canvas that holds one block of ice. set(p, moving) says what to show. */
+function block(text, id, size, opts) {
+  opts = opts || {};
+  var canvas = h('canvas', { role: 'img', 'aria-label': 'Block of ice.' });
+  var el = h('div', { 'class': 'stage' }, canvas);
+  var B = { el: el, canvas: canvas, p: 0, target: 0, moving: false, seen: true, w: 0, ht: 0, scene: null, raf: 0, last: 0, gone: false, first: true };
+  var ctx = canvas.getContext('2d');
+  function measure(force) {
+    var W = opts.w || el.clientWidth || Math.min(window.innerWidth, 480) - 28;
+    var H = opts.h || Math.round(Math.min(W * 1.55, window.innerHeight * 0.62));
+    if (!force && W === B.w && H === B.ht) return;
+    var r = Math.min(2, window.devicePixelRatio || 1);
+    B.w = W; B.ht = H;
+    canvas.width = Math.round(W * r); canvas.height = Math.round(H * r);
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+    B.scene = makeScene(W, H, text, id, size);
+  }
+  function paint(t) { if (B.scene) drawIce(ctx, B.scene, B.p, t); }
+  function animating() { return !B.gone && !reduced() && B.seen && !document.hidden && (B.moving || B.p !== B.target); }
+  function frame(t) {
+    B.raf = 0;
+    if (B.gone) return;
+    if (t - B.last >= 32) {
+      B.last = t;
+      var d = B.target - B.p;
+      B.p = Math.abs(d) < 0.002 ? B.target : B.p + d * 0.12;
+      paint(B.moving ? t : null);
+    }
+    if (animating()) B.raf = requestAnimationFrame(frame); else paint(null);
+  }
+  B.draw = function () {
+    if (B.gone) return;
+    measure(false);
+    if (reduced()) B.p = B.target;
+    if (animating()) { if (!B.raf) B.raf = requestAnimationFrame(frame); }
+    else paint(null);
+  };
+  B.set = function (p, moving) {
+    B.target = p; B.moving = moving && !reduced();
+    if (B.first) { B.p = p; B.first = false; }
+    if (!moving && !reduced() && Math.abs(p - B.p) < 0.002) B.p = p;
+    B.draw();
+  };
+  var onSize = function () { if (!B.gone) { measure(false); paint(null); B.draw(); } };
+  window.addEventListener('resize', onSize);
+  var io = null;
+  if (window.IntersectionObserver) { io = new IntersectionObserver(function (e) { B.seen = e[e.length - 1].isIntersecting; B.draw(); }); io.observe(canvas); }
+  B.destroy = function () { B.gone = true; cancelAnimationFrame(B.raf); window.removeEventListener('resize', onSize); if (io) io.disconnect(); };
+  fontsReady(function () { if (!B.gone && B.w) { measure(true); paint(null); B.draw(); } });
+  return B;
+}
+function sizeIcon(n) {
+  var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 44 36'); svg.setAttribute('aria-hidden', 'true');
+  var d = [[14, 14], [24, 24], [36, 30]][n], x = 22 - d[0] / 2, y = 34 - d[1];
+  var r = document.createElementNS(NS, 'rect');
+  [['x', x], ['y', y], ['width', d[0]], ['height', d[1]], ['rx', 5], ['fill', '#a9d6f5'], ['stroke', '#fff'], ['stroke-width', 1.5]].forEach(function (a) { r.setAttribute(a[0], a[1]); });
+  svg.appendChild(r);
+  return svg;
+}
+
+/* ---- screens ---- */
+function leave() {
+  if (cur && cur.stop) cur.stop();
+  cur = null; timers.forEach(clearTimeout); timers = [];
+  empty(view); say('');
+  window.scrollTo(0, 0);
+}
+function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+function update() { if (cur && cur.update) cur.update(); }
+function go(hash) {
+  try { history.pushState(null, '', location.pathname + location.search + (hash || '')); } catch (e) { location.hash = hash; return; }
+  route();
+}
+function route() {
+  closeModal();
+  var p = parseHash(location.hash, nowS());
+  if (!p) { if (location.hash === '#demo') demo(); else home(); return; }
+  if (p.bad) { damaged(); return; }
+  var r = data.got[p.note.k];
+  if (!r) {
+    var start = p.start === null ? nowS() : p.start;
+    r = data.got[p.note.k] = { note: p.note, state: { start: start, at: start, pts: 0, mode: 'wait' }, openedAt: null, how: null, shelf: false, held: false, seen: 0 };
+    r.first = true;
+  }
+  try { history.replaceState(null, '', location.pathname + location.search + '#n=' + p.payload + '&s=' + startTag(r.state.start)); } catch (e) { /* address stays as sent */ }
+  var first = r.first; r.first = false;
+  save();
+  if (r.openedAt !== null) opened(r);
+  else if (first || (r.state.mode === 'wait' && !r.held && r.state.pts === 0)) choose(r);
+  else melting(r);
+}
+function linkFor(note) { return location.origin + location.pathname + '#n=' + encodeNote(note); }
+function copyText(text, fallbackEl) {
+  function manual() {
+    var t = fallbackEl, made = false;
+    if (!t) { t = h('textarea', { 'class': 'sr', readonly: true }); t.value = text; document.body.appendChild(t); made = true; }
+    t.focus(); t.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (made) document.body.removeChild(t);
+    toast(ok ? 'Copied.' : 'Could not copy. Press and hold the text to copy it.');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast('Copied.'); }, manual);
+  else manual();
+}
+function damaged() {
+  leave();
+  add(view, [h('h2', { text: 'This ice did not survive the trip.' }),
+    h('p', { text: 'The link may have been cut short. Ask for it again, or freeze one of your own.' }),
+    btn('Freeze your own', function () { go(''); }, 'primary wide')]);
+}
+
+/* first open, and choosing a place later */
+function choose(r) {
+  leave();
+  var n = r.note, res = step(r);
+  if (res.open) { melting(r); return; }
+  var head = n.f && n.t ? 'A frozen note from ' + n.f + ', for ' + n.t + '.' : n.f ? 'A frozen note from ' + n.f + '.' : n.t ? 'Someone froze a note for ' + n.t + '.' : 'Someone froze a note for you.';
+  var B = block(n.m, n.k, n.s, { h: Math.round(Math.min(260, window.innerHeight * 0.32)) });
+  var msg = h('p', { 'class': 'error', role: 'alert' });
+  function pick(place) { setPlace(place, r); melting(r); }
+  var box = h('div', { 'class': 'box' }, h('h3', { text: 'Where should it melt?' }));
+  if (data.place) add(box, btn(data.place.name === 'Near you' ? 'Melt it near you' : 'Melt it in ' + data.place.name, function () { pick(data.place); }, 'primary wide'));
+  add(box, [placeSearch('where', data.place ? 'Or type another city or ZIP' : 'Type your city or ZIP', 'Melt it', pick),
+    btn("Use this phone's location", function () { phoneLocation(msg, pick); }, 'wide'), msg]);
+  if (!r.held && r.state.mode === 'wait') add(box, btn('Keep it on an indoor shelf, ' + deg(INDOOR_F) + '. Share nothing.', function () { indoors(r, true); melting(r); }, 'wide'));
+  add(box, h('p', { 'class': 'dim', text: 'Your place is rounded to about 7 miles and goes only to the weather service, Open-Meteo. ' + (n.f || 'The sender') + ' never sees it.' }));
+  add(view, [h('h2', { 'class': 'center', text: head }), B.el, box, btn('Not now', function () { melting(r); }, 'quiet')]);
+  B.set(res.pct / 100, false);
+  cur = { stop: B.destroy };
+}
+
+/* the melting screen, also used by the sample */
+function meltScreen(o) {
+  leave();
+  var B = block(o.note.m, o.note.k, o.note.s);
+  var pct = h('p', { 'class': 'pct' }), status = h('p', { 'class': 'center', id: 'status' }), eta = h('p', { 'class': 'center dim', id: 'eta' });
+  var extra = h('div', { 'class': 'box', hidden: true }), tail = h('div', { 'class': 'box' });
+  var credit = h('p', { 'class': 'center dim', hidden: true }, h('a', { href: 'https://open-meteo.com/', target: '_blank', rel: 'noopener', text: 'Weather data by Open-Meteo.com' }));
+  add(view, [o.sample ? h('span', { 'class': 'tag', text: 'Sample' }) : null, B.el, pct, status, eta, credit, extra, tail]);
+  return { B: B, pct: pct, status: status, eta: eta, extra: extra, tail: tail, credit: credit, said: null,
+    show: function (res, moving) {
+      var p = res.pct / 100;
+      B.set(p, moving);
+      B.canvas.setAttribute('aria-label', 'Block of ice, ' + res.pct + ' percent melted.');
+      setText(pct, res.pct + '% melted');
+      var ten = Math.floor(res.pct / 10);
+      if (this.said !== null && ten > this.said) say(ten * 10 + ' percent melted.');
+      this.said = ten;
+    } };
+}
+function setText(el, s) { if (el.textContent !== s) el.textContent = s; }
+function melting(r) {
+  var res = step(r);
+  if (res.open) { save(); opening(r, res.open); return; }
+  var m = meltScreen({ note: r.note }), shown = '';
+  var check = btn('Copy my link to check back', function () { copyText(location.href); }, 'wide');
+  add(m.tail, [check, h('p', { 'class': 'dim center', text: 'Come back on this phone. Your note will be here.' })]);
+  function update() {
+    var res = step(r);
+    if (res.open) { save(); opening(r, res.open); return; }
+    r.seen = res.pct; save();
+    var busy = !!fetching && res.stale;
+    m.show(res, !res.stale && res.state.mode !== 'wait' && !!res.wx && res.wx.rate > 0);
+    setText(m.status, busy ? 'Checking the weather...' : statusLine(res, res.hours));
+    var latest = 'The ice cracks open ' + longDate(res.openBy) + ' at the latest.';
+    setText(m.eta, res.eta && !res.stale ? etaWords(res.eta, nowS()) : latest);
+    m.credit.hidden = res.state.mode !== 'out';
+    var want = res.state.mode === 'wait' ? 'wait' : res.canBringIn ? 'in' : (res.stale || !res.wx && res.state.mode === 'out') && !busy && !fetching ? 'retry' : '';
+    if (want !== shown) {
+      shown = want; empty(m.extra); m.extra.hidden = !want;
+      if (want === 'wait') add(m.extra, btn('Choose a place', function () { choose(r); }, 'primary wide'));
+      if (want === 'in') add(m.extra, [h('p', { 'class': 'center', text: 'It is staying frozen out there.' }), btn('Bring It Inside', function () { indoors(r, false); update(); }, 'primary wide')]);
+      if (want === 'retry') add(m.extra, btn('Try again', function () { failAt = 0; weather(true); }, 'wide'));
+    }
+  }
+  cur = { update: update, stop: m.B.destroy };
+  update(); weather(false);
+}
+
+/* opening: play it once, then the words are real text */
+function opening(r, how) {
+  leave();
+  r.openedAt = nowS(); r.how = how;
+  var from = r.seen / 100;
+  save();
+  if (reduced()) { opened(r, true); return; }
+  var B = block(r.note.m, r.note.k, r.note.s);
+  add(view, [B.el, h('p', { 'class': 'center', text: how === 'limit' ? 'The ice is cracking open.' : 'Almost there.' })]);
+  B.set(from, false);
+  cur = { stop: B.destroy };
+  var t0 = null, raf = 0, dead = false;
+  cur.stop = function () { dead = true; cancelAnimationFrame(raf); B.destroy(); };
+  var ctx = B.canvas.getContext('2d');
+  if (how === 'limit') B.canvas.classList.add('shake');
+  var ice = null;
+  function frame(t) {
+    if (dead) return;
+    if (t0 === null) t0 = t;
+    var u = t - t0;
+    if (how === 'melted') {
+      var x = Math.min(1, u / 2500);
+      drawIce(ctx, B.scene, from + (1 - from) * x, t);
+      if (x >= 1) { opened(r, true); return; }
+    } else if (u > 500) {
+      var y = Math.min(1, (u - 500) / 900), W = B.scene.W, H = B.scene.H, ratio = B.canvas.width / W;
+      if (!ice) { ice = document.createElement('canvas'); ice.width = B.canvas.width; ice.height = B.canvas.height; var ic = ice.getContext('2d'); ic.setTransform(ratio, 0, 0, ratio, 0, 0); drawIce(ic, B.scene, from, null, true); }
+      drawIce(ctx, B.scene, 1, null);
+      [-1, 1].forEach(function (side) {
+        ctx.save(); ctx.globalAlpha = 1 - y * y; ctx.translate(side * y * y * W * 0.6, y * y * H * 0.1);
+        ctx.beginPath();
+        var cut = [[0.5, 0], [0.45, 0.2], [0.55, 0.38], [0.46, 0.55], [0.54, 0.75], [0.48, 1]];
+        ctx.moveTo(side < 0 ? 0 : W, 0); cut.forEach(function (c) { ctx.lineTo(c[0] * W, c[1] * H); }); ctx.lineTo(side < 0 ? 0 : W, H); ctx.closePath(); ctx.clip();
+        ctx.drawImage(ice, 0, 0, W, H); ctx.restore();
+      });
+      if (y >= 1) { opened(r, true); return; }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  B.draw();
+  raf = requestAnimationFrame(frame);
+}
+function noteCard(n, headText) {
+  var head = h('h2', { tabindex: '-1', text: headText });
+  var card = h('div', { 'class': 'card' }, n.t ? h('p', { 'class': 'who', text: 'To ' + n.t }) : null, h('p', { 'class': 'msg', text: n.m }), n.f ? h('p', { 'class': 'who', text: 'From ' + n.f }) : null);
+  return { head: head, card: card };
+}
+function opened(r, justNow) {
+  leave();
+  var n = r.note, c = noteCard(n, n.f ? 'A note from ' + n.f : 'Your note is open');
+  var took = r.how === 'limit' ? 'The ice cracked open at its ' + n.d + '-day limit.' : 'Melted in ' + spanWords((r.state.goneAt || r.openedAt) - r.state.start) + '.';
+  add(view, [c.head, c.card, h('p', { 'class': 'center dim', text: took }),
+    btn('Freeze a reply', function () { setForm({ to: n.f, from: n.t, msg: '' }); go(''); }, 'primary wide'),
+    btn('Copy the note', function () { copyText((n.t ? 'To ' + n.t + '\n\n' : '') + n.m + (n.f ? '\n\nFrom ' + n.f : '')); }, 'wide')]);
+  if (justNow) { say('The ice is gone. Your note is open.'); c.head.focus(); }
+}
+
+/* the sample: the real engine, one weather hour each second */
+function sampleHours(t0) {
+  var out = [];
+  for (var i = 0; i <= 48; i++) out.push({ t: t0 + i * HOUR, f: Math.min(54, Math.max(26, 26 + 4 * (i - 3))), sun: 0 });
+  return out;
+}
+function demo() {
+  var note = { m: SAMPLE, k: 'sample0000', s: 'b', d: 7, i: 0, t: '', f: '' };
+  var m = meltScreen({ note: note, sample: true });
+  var t0 = 1798200000 - 1798200000 % HOUR, hours = sampleHours(t0), state = { start: t0, at: t0, pts: 0, mode: 'out' };
+  var began = Date.now(), dead = false, tm = 0;
+  add(m.tail, [h('p', { 'class': 'dim center', text: 'Sped up: one hour of weather each second.' }), btn('Freeze your own', function () { go(''); }, 'primary wide')]);
+  function tick() {
+    if (dead) return;
+    var vnow = t0 + (Date.now() - began) / 1000 * HOUR;
+    var res = progress(state, note, hours, vnow);
+    state = res.state;
+    if (res.open) {
+      m.B.destroy(); empty(view);
+      var c = noteCard(note, 'Your note is open');
+      add(view, [h('span', { 'class': 'tag', text: 'Sample' }), c.head, c.card, h('p', { 'class': 'center dim', text: 'Melted in ' + spanWords(state.goneAt - t0) + '.' }), btn('Freeze your own', function () { go(''); }, 'primary wide')]);
+      say('The ice is gone. Your note is open.'); c.head.focus();
+      return;
+    }
+    m.show(res, res.wx.rate > 0);
+    setText(m.status, statusLine({ state: state, stale: false, wx: res.wx }, hours));
+    tm = setTimeout(tick, reduced() ? 2000 : 100);
+  }
+  cur = { stop: function () { dead = true; clearTimeout(tm); m.B.destroy(); } };
+  tick();
+}
+
+/* ---- home: freeze a note ---- */
+function getForm() {
+  var f = { to: '', from: '', msg: '', size: 'b', days: 7, inside: 1 };
+  try {
+    var s = JSON.parse(sessionStorage.getItem(FORM));
+    if (obj(s)) {
+      ['to', 'from', 'msg'].forEach(function (k) { if (typeof s[k] === 'string') f[k] = clip(s[k], k === 'msg' ? 280 : 40); });
+      if (Object.prototype.hasOwnProperty.call(SIZES, s.size)) f.size = s.size;
+      if (LIMITS.indexOf(s.days) >= 0) f.days = s.days;
+      if (s.inside === 0 || s.inside === 1) f.inside = s.inside;
+    }
+  } catch (e) { /* start blank */ }
+  return memForm || f;
+}
+var memForm = null;
+function setForm(change) {
+  var f = getForm(), k;
+  for (k in change) f[k] = change[k];
+  try { sessionStorage.setItem(FORM, JSON.stringify(f)); memForm = null; } catch (e) { memForm = f; }
+}
+function newKey() {
+  var a = new Uint8Array(10), s = '', abc = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (var j = 0; j < 10; j++) a[j] = Math.random() * 256;
+  for (var i = 0; i < 10; i++) s += abc[a[i] % 36];
+  return s;
+}
+function home() {
+  leave();
+  var f = getForm();
+  var mini = block('Hello there', 'homesample', 'b', { w: 180, h: 150 });
+  var demoRow = h('div', { 'class': 'box demo' }, mini.el, h('div', {}, btn('Try it: watch one melt', function () { go('#demo'); }, 'primary'), h('p', { 'class': 'dim', text: 'About 20 seconds.' })));
+  mini.el.style.width = '180px'; mini.el.style.flex = 'none';
+
+  var to = h('input', { type: 'text', id: 'to', autocomplete: 'off' }), from = h('input', { type: 'text', id: 'from', autocomplete: 'off' });
+  var msg = h('textarea', { id: 'msg', 'aria-describedby': 'count msgErr' }), count = h('p', { id: 'count', 'class': 'dim' }), msgErr = h('p', { id: 'msgErr', 'class': 'error', role: 'alert' });
+  to.value = f.to; from.value = f.from; msg.value = f.msg;
+  function counted() { setText(count, Array.from(msg.value).length + ' of 280'); }
+  function keep() {
+    [[to, 40], [from, 40], [msg, 280]].forEach(function (x) { if (Array.from(x[0].value).length > x[1]) x[0].value = clip(x[0].value, x[1]); });
+    setForm({ to: to.value, from: from.value, msg: msg.value }); counted(); msgErr.textContent = '';
+  }
+  [to, from, msg].forEach(function (el) { el.addEventListener('input', keep); });
+  counted();
+
+  var size = f.size, days = f.days, hours = null, hoursAt = 0, cityName = '';
+  var sizeBtns = {}, dayBtns = {}, tip = h('p', { id: 'tip' }), line = h('p', { id: 'est', 'class': 'dim', 'aria-live': 'polite' });
+  var credit = h('p', { 'class': 'dim', hidden: true }, h('a', { href: 'https://open-meteo.com/', target: '_blank', rel: 'noopener', text: 'Weather data by Open-Meteo.com' }));
+  function showEstimates() {
+    var all = {};
+    Object.keys(SIZES).forEach(function (s) {
+      var t = sizeBtns[s].querySelector('.t');
+      if (!hours) { t.textContent = ''; return; }
+      all[s] = estimate(s, hours, hoursAt);
+      t.textContent = durationWords(all[s]);
+    });
+    tip.textContent = '';
+    if (!hours) {
+      line.textContent = 'In ' + (data.unit === 'C' ? '7' : '45') + ' degree weather: about 5 hours, 18 hours, 2 days.';
+      return;
+    }
+    line.textContent = 'With the forecast for ' + cityName + ':';
+    var e = all[size];
+    if (e !== null && e < 3 * HOUR && size !== 'g') tip.textContent = 'It is warm there. A Glacier would take ' + durationWords(all.g) + '.';
+    else if (e === null || e > days * DAY) tip.textContent = 'It is cold there. This will likely open at your ' + days + '-day limit instead.' + (size !== 'c' ? ' A smaller block may melt first.' : '');
+  }
+  var sizes = h('div', { 'class': 'three' }, Object.keys(SIZES).map(function (s, i) {
+    return sizeBtns[s] = h('button', { type: 'button', 'aria-pressed': String(s === size), onclick: function () {
+      size = s; setForm({ size: s });
+      Object.keys(sizeBtns).forEach(function (k) { sizeBtns[k].setAttribute('aria-pressed', String(k === s)); });
+      showEstimates();
+    } }, sizeIcon(i), h('span', { text: SIZES[s].name }), h('span', { 'class': 't' }));
+  }));
+  var limits = h('div', { 'class': 'four' }, LIMITS.map(function (d) {
+    return dayBtns[d] = btn(plural(d, 'day'), function () {
+      days = d; setForm({ days: d });
+      LIMITS.forEach(function (k) { dayBtns[k].setAttribute('aria-pressed', String(k === d)); });
+      showEstimates();
+    }, null, { 'aria-pressed': String(d === days) });
+  }));
+  var search = placeSearch('city', 'Type their city to see. It stays out of the link.', 'See', function (place) {
+    line.textContent = 'Checking the weather...';
+    fetchHours(place.lat, place.lon, 1).then(function (got) {
+      hours = got; hoursAt = nowS(); cityName = place.name; credit.hidden = false; showEstimates();
+    }, function () { hours = null; credit.hidden = true; showEstimates(); line.textContent = 'No weather right now. You can still freeze your note.'; });
+  });
+  var inside = h('input', { type: 'checkbox', id: 'inside' });
+  inside.checked = !!f.inside;
+  inside.addEventListener('change', function () { setForm({ inside: inside.checked ? 1 : 0 }); });
+
+  function freeze() {
+    var text = msg.value.trim();
+    if (!text) { msgErr.textContent = 'Write something to freeze.'; msg.focus(); return; }
+    if (text.split('\n').length > 8) { msgErr.textContent = 'Keep it to 8 lines or fewer.'; msg.focus(); return; }
+    var note = cleanNote({ v: 1, k: newKey(), m: text, t: to.value.trim(), f: from.value.trim(), s: size, d: days, i: inside.checked ? 1 : 0 });
+    if (!note) { msgErr.textContent = 'Write something to freeze.'; msg.focus(); return; }
+    data.sent.unshift({ note: note, at: nowS() }); data.sent = data.sent.slice(0, 20); save();
+    setForm({ to: '', from: '', msg: '' });
+    share(note, true);
+  }
+
+  add(view, [demoRow, h('h2', { text: 'Freeze a note' }),
+    h('div', { 'class': 'pair' }, h('div', {}, h('label', { 'for': 'to', text: 'To' }), to), h('div', {}, h('label', { 'for': 'from', text: 'From' }), from)),
+    h('div', {}, h('label', { 'for': 'msg', text: 'Message' }), msg, count, msgErr),
+    h('fieldset', {}, h('legend', { text: 'Size' }), sizes),
+    h('div', { 'class': 'box' }, h('h3', { text: 'How long will it take?' }), search, line, tip, credit),
+    h('fieldset', {}, h('legend', { text: 'Open by' }), limits, h('p', { 'class': 'dim', text: 'Counted from when they first open it. The ice cracks open then, whatever the weather.' })),
+    h('label', { 'class': 'check' }, inside, h('span', { text: 'Let them bring it inside if it is stuck frozen' })),
+    btn('Freeze it', freeze, 'primary wide', { id: 'freeze' }),
+    lists()]);
+  showEstimates();
+  mini.set(0.22, true);
+  cur = { stop: mini.destroy };
+}
+function removable(label, sub, onOpen, onRemove, more) {
+  var li = h('li', {});
+  var rm = btn('Remove', function () {
+    var yes = btn('Yes', function () { onRemove(); li.parentNode.removeChild(li); toast('Removed.'); });
+    var keep = btn('Keep', function () { li.removeChild(ask); rm.hidden = false; rm.focus(); });
+    var ask = h('span', { 'class': 'row' }, 'Remove?', yes, keep);
+    rm.hidden = true; li.appendChild(ask); yes.focus();
+  }, 'quiet');
+  add(li, [h('button', { type: 'button', 'class': 'item', onclick: onOpen }, h('span', { text: label }), h('span', { 'class': 'dim', text: sub })), more, rm]);
+  return li;
+}
+function lists() {
+  var wrap = h('section', {});
+  var got = Object.keys(data.got).map(function (k) { return data.got[k]; }).sort(function (a, b) { return b.state.start - a.state.start; });
+  if (!got.length && !data.sent.length) return wrap;
+  add(wrap, h('h2', { text: 'Your notes' }));
+  if (got.length) {
+    add(wrap, h('h3', { text: 'Received' }));
+    add(wrap, h('ul', { 'class': 'list' }, got.map(function (r) {
+      var sub;
+      if (r.openedAt !== null) sub = 'Opened ' + shortDate(r.openedAt);
+      else { var res = step(r); sub = res.open ? 'Ready to open' : 'Frozen, ' + res.pct + '% melted'; }
+      return removable(r.note.f ? 'From ' + r.note.f : 'A note', sub,
+        function () { go('#n=' + encodeNote(r.note) + '&s=' + startTag(r.state.start)); },
+        function () { delete data.got[r.note.k]; save(); });
+    })));
+    save();
+  }
+  if (data.sent.length) {
+    add(wrap, h('h3', { text: 'Sent' }));
+    add(wrap, h('ul', { 'class': 'list' }, data.sent.map(function (x) {
+      return removable(x.note.t ? 'To ' + x.note.t : 'A note', SIZES[x.note.s].name + ', frozen ' + shortDate(x.at),
+        function () { share(x.note, false); },
+        function () { data.sent = data.sent.filter(function (y) { return y !== x; }); save(); },
+        btn('Resend', function () { share(x.note, false); }));
+    })));
+  }
+  return wrap;
+}
+function share(note, justFrozen) {
+  leave();
+  var url = linkFor(note);
+  var B = block(note.m, note.k, note.s, { h: Math.round(Math.min(300, window.innerHeight * 0.4)) });
+  var box = h('textarea', { id: 'linkBox', readonly: true, rows: '3', onfocus: function () { box.select(); } });
+  box.value = url;
+  var head = h('h2', { 'class': 'center', tabindex: '-1', text: justFrozen ? 'Frozen solid.' : 'Send it again' });
+  var sendBtn = navigator.share ? btn('Send the link', function () {
+    navigator.share({ text: 'I froze a note for you. It melts with your weather.', url: url }).catch(function () { /* closed the share menu */ });
+  }, 'primary wide') : null;
+  add(view, [head, B.el, sendBtn, btn('Copy link', function () { copyText(url, box); }, sendBtn ? 'wide' : 'primary wide'),
+    h('div', {}, h('label', { 'for': 'linkBox', text: 'Or copy it from here' }), box),
+    h('p', { text: 'The ice is for fun, not security. Your message travels inside the link, and a determined person could decode it.' }),
+    h('p', { 'class': 'dim', text: 'You will not see where they are or when it opens.' }),
+    btn('Freeze another', function () { home(); }, 'quiet')]);
+  cur = { stop: B.destroy };
+  if (justFrozen && !reduced()) {
+    B.set(1, false);
+    var t0 = null, raf = 0, ctx = B.canvas.getContext('2d');
+    var run = function (t) {
+      if (B.gone) return;
+      if (t0 === null) t0 = t;
+      var x = Math.min(1, (t - t0) / 1000);
+      B.p = B.target = 1 - x; drawIce(ctx, B.scene, B.p, null);
+      if (x < 1) raf = requestAnimationFrame(run);
+    };
+    raf = requestAnimationFrame(run);
+  } else B.set(0, false);
+  head.focus();
+}
+
+/* ---- settings ---- */
+var lastFocus = null;
+function closeModal() {
+  if (modal.hidden) return;
+  modal.hidden = true; empty(sheet);
+  if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus();
+}
+function settings() {
+  lastFocus = document.activeElement;
+  draw();
+  modal.hidden = false;
+  sheet.querySelector('button').focus();
+  function redraw() { draw(); sheet.querySelector('button').focus(); }
+  function refresh() { if (location.hash === '' || location.hash === '#') home(); else update(); }
+  function draw() {
+    empty(sheet);
+    var place = h('div', { 'class': 'box' }, h('h3', { text: 'Place' }), h('p', { text: data.place ? data.place.name + ' (rounded to ' + data.place.lat + ', ' + data.place.lon + ')' : 'No place saved.' }));
+    if (data.place) {
+      add(place, [placeSearch('newPlace', 'Change to another city or ZIP', 'Change', function (p) { setPlace(p); redraw(); refresh(); toast('Place changed.'); }),
+        btn('Forget my place', function () { forgetPlace(); redraw(); refresh(); toast('Place forgotten.'); }, 'wide')]);
+    } else add(place, h('p', { 'class': 'dim', text: 'You choose one when you open a note.' }));
+    var units = h('div', { 'class': 'pair' }, ['F', 'C'].map(function (u) {
+      return btn('Degrees ' + u, function () { data.unit = u; save(); redraw(); refresh(); }, null, { 'aria-pressed': String(data.unit === u) });
+    }));
+    var wipe = btn('Delete everything on this device', function () {
+      var yes = btn('Yes', function () {
+        try { localStorage.removeItem(KEY); sessionStorage.removeItem(FORM); } catch (e) { /* nothing saved */ }
+        data = fresh(); memForm = null; failAt = 0; closeModal(); go(''); toast('Deleted.');
+      });
+      var keep = btn('Keep', redraw);
+      var ask = h('div', { 'class': 'row' }, 'Delete every note and your place?', yes, keep);
+      wipe.hidden = true; wipe.parentNode.insertBefore(ask, wipe.nextSibling); yes.focus();
+    }, 'wide');
+    add(sheet, [h('div', { 'class': 'row' }, h('h2', { id: 'sheetTitle', 'class': 'grow', text: 'Settings' }), btn('Close', closeModal)),
+      place, units, h('div', {}, wipe),
+      h('h3', { text: 'Privacy' }),
+      h('p', { 'class': 'dim', text: 'Your notes stay in this browser and inside their links. There is no account and no server of ours.' }),
+      h('p', { 'class': 'dim', text: 'Your place is rounded to about 7 miles and goes only to the weather service, Open-Meteo. A city name or ZIP you type goes to its place search, or for some ZIP codes to Zippopotam.us. The sender never sees it.' }),
+      h('h3', { text: 'About' }),
+      h('p', { 'class': 'dim', text: 'The ice melts faster the warmer it is above 32 degrees F, and sunshine adds a little. At or below freezing with no sun it holds. Time away counts, because the app looks back at the hours you missed. Indoors it melts as if it were 68 degrees F.' }),
+      h('p', { 'class': 'dim' }, h('a', { href: 'https://open-meteo.com/', target: '_blank', rel: 'noopener', text: 'Weather data by Open-Meteo.com' }), ', licensed ', h('a', { href: 'https://creativecommons.org/licenses/by/4.0/', target: '_blank', rel: 'noopener', text: 'CC BY 4.0' }), '. Melt is calculated from their hourly data. Places from GeoNames.')]);
+  }
+}
+
+/* ---- start ---- */
+document.getElementById('gear').addEventListener('click', settings);
+document.getElementById('homeBtn').addEventListener('click', function () { go(''); });
+modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', function (e) {
+  if (modal.hidden) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Tab') {
+    var a = Array.prototype.filter.call(sheet.querySelectorAll('a[href],button,input'), function (x) { return x.offsetParent !== null && !x.disabled; });
+    if (e.shiftKey && document.activeElement === a[0]) { e.preventDefault(); a[a.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === a[a.length - 1]) { e.preventDefault(); a[0].focus(); }
+  }
+});
+window.addEventListener('hashchange', route);
+function wake() { if (document.hidden) return; update(); weather(false); }
+document.addEventListener('visibilitychange', wake);
+setInterval(wake, 30000);
+route();
+weather(false);
+})();
+</script>
+</body>
+</html>
