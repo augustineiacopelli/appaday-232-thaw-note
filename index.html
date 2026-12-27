@@ -957,8 +957,8 @@ function home() {
       line.textContent = 'In ' + (data.unit === 'C' ? '7' : '45') + ' degree weather: about 5 hours, 18 hours, 2 days.';
       return;
     }
-    line.textContent = 'With the forecast for ' + cityName + ':';
     var e = all[size];
+    line.textContent = 'With the forecast for ' + cityName + ', ' + (size === 'c' ? 'an ' : 'a ') + SIZES[size].name + ' would take ' + durationWords(e) + '. All three times are on the size buttons above.';
     if (e !== null && e < 3 * HOUR && size !== 'g') tip.textContent = 'It is warm there. A Glacier would take ' + durationWords(all.g) + '.';
     else if (e === null || e > days * DAY) tip.textContent = 'It is cold there. This will likely open at your ' + days + '-day limit instead.' + (size !== 'c' ? ' A smaller block may melt first.' : '');
   }
